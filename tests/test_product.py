@@ -5,14 +5,15 @@ from src.models.product import Product
 
 def _valid_product(**overrides):
     defaults = {
-        "name": "Sony WH-1000XM5",
-        "price": 299.99,
-        "source": "amazon",
-        "source_url": "https://amazon.com/dp/B09XS7JWHH",
-        "source_product_id": "B09XS7JWHH",
-        "brand": "Sony",
+        "name": "TaylorMade Qi35 Driver",
+        "price": 599.99,
+        "source": "secondswing",
+        "source_url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-qi35",
+        "source_product_id": "qi35-dvr",
+        "brand": "TaylorMade",
         "rating": 4.7,
-        "review_count": 12500,
+        "review_count": 1250,
+        "category": "golf_drivers",
     }
     defaults.update(overrides)
     return Product(**defaults)
@@ -43,7 +44,7 @@ class TestProductValidation:
         assert any("source" in e for e in p.validate())
 
     def test_valid_sources(self):
-        for source in ["amazon", "bestbuy", "walmart"]:
+        for source in ["secondswing", "carlsgolfland", "golfdiscount"]:
             p = _valid_product(source=source)
             assert p.is_valid
 
@@ -83,10 +84,10 @@ class TestProductDict:
     def test_to_dict_has_all_fields(self):
         p = _valid_product()
         d = p.to_dict()
-        assert d["name"] == "Sony WH-1000XM5"
-        assert d["price"] == 299.99
-        assert d["source"] == "amazon"
-        assert d["brand"] == "Sony"
+        assert d["name"] == "TaylorMade Qi35 Driver"
+        assert d["price"] == 599.99
+        assert d["source"] == "secondswing"
+        assert d["brand"] == "TaylorMade"
         assert d["discount_percent"] is None
 
     def test_to_dict_with_computed_fields(self):

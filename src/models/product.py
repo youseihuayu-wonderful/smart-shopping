@@ -6,8 +6,8 @@ from dataclasses import dataclass, field
 from typing import Optional, List
 
 
-VALID_SOURCES = {"amazon", "bestbuy", "walmart"}
-VALID_CATEGORIES = {"headphones"}
+VALID_SOURCES = {"secondswing", "carlsgolfland", "golfdiscount"}
+VALID_CATEGORIES = {"golf_drivers", "golf_irons", "golf_balls", "golf_accessories", "headphones"}
 
 
 @dataclass
@@ -28,7 +28,7 @@ class Product:
     review_count: int | None = None
     is_bestseller: bool = False
 
-    category: str = "headphones"
+    category: str = "golf_drivers"
     image_url: str | None = None
     description: str | None = None
     key_features: List[str] = field(default_factory=list)
